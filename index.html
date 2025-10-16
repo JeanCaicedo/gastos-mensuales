@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Planificador de gastos </title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="theme-light">
+  <header class="bar">
+    <h1 id="title">Planificador de gastos</h1>
+    <div class="theme">
+      <label>Color base: <input id="accent" type="color" value="#2563eb" /></label>
+      <button id="themeToggle" type="button">Tema</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <form id="createForm" class="grid">
+      <input name="desc" type="text" placeholder="Descripción" required />
+      <input name="amount" type="number" min="0" step="0.01" placeholder="Monto" required />
+      <input name="date" type="date" required />
+
+      <select name="category" required>
+        <option value="">Categoría</option>
+        <option>Alimentación</option>
+        <option>Transporte</option>
+        <option>Servicios</option>
+        <option>Ocio</option>
+        <option>Salud</option>
+      </select>
+
+      <fieldset class="pay">
+        <legend>Método pago</legend>
+        <label><input type="radio" name="pay" value="Efectivo" required /> Efectivo</label>
+        <label><input type="radio" name="pay" value="Tarjeta" /> Tarjeta</label>
+        <label><input type="radio" name="pay" value="Transferencia" /> Transferencia</label>
+      </fieldset>
+
+      <label><input type="checkbox" name="recurring" /> Recurrente</label>
+      <input name="url" type="url" placeholder="URL comprobante (opcional)" />
+      <input name="email" type="email" placeholder="Email contacto (opcional)" />
+      <input name="tel" type="tel" placeholder="Tel (opcional)" />
+      <input name="file" type="file" accept="image/*" />
+
+      <button type="submit">Agregar gasto</button>
+      <button type="button" id="clearBtn">Limpiar</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <form id="filterForm" class="filters">
+      <input id="q" name="q" type="text" placeholder="Buscar texto" />
+      <select name="category">
+        <option value="">Todas</option>
+        <option>Alimentación</option>
+        <option>Transporte</option>
+        <option>Servicios</option>
+        <option>Ocio</option>
+        <option>Salud</option>
+      </select>
+      <label>Monto máx: <input id="maxRange" name="max" type="range" min="0" max="1000000" value="1000000" /></label>
+      <output id="maxOut">∞</output>
+      <label><input type="checkbox" name="onlyRec" /> Solo recurrentes</label>
+      <button type="submit">Aplicar</button>
+    </form>
+  </section>
+
+  <main class="panel">
+    <table class="tbl" aria-label="Tabla de gastos">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Descripción</th>
+          <th>Categoría</th>
+          <th>Método</th>
+          <th>Monto</th>
+          <th>Rec</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <template id="rowTpl">
+      <tr class="row" data-id="">
+        <td class="c-date"></td>
+        <td class="c-desc"></td>
+        <td class="c-cat"></td>
+        <td class="c-pay"></td>
+        <td class="c-amt"></td>
+        <td class="c-rec"></td>
+        <td class="c-act">
+          <button data-action="clone">Clonar</button>
+          <button data-action="edit">Editar</button>
+          <button data-action="del">Borrar</button>
+        </td>
+      </tr>
+    </template>
+  </main>
+
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>
