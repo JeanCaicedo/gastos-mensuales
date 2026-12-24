@@ -39,7 +39,8 @@ function applyFilters() {
     const fd = new FormData($('#filterForm'));
     const q = (fd.get('q') || '').toString().toLowerCase();
     const cat = (fd.get('category') || '').toString();
-    const max = Number(fd.get('max') || 1_000_000);
+    // en su máximo el control muestra ∞, así que no hay límite
+    const max = Number(fd.get('max')) >= 1_000_000 ? Infinity : Number(fd.get('max'));
     const onlyRec = !!fd.get('onlyRec');
 
     const out = state.items.filter(it =>
