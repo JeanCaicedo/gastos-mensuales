@@ -10,6 +10,12 @@ Ejercicio de primeros pasos con JavaScript vanilla: aplicación sencilla para re
 
 Práctica de autoestudio centrada en conceptos del DOM: selección de elementos, eventos, creación dinámica de nodos y actualización de la UI. Sin librerías ni frameworks.
 
+## Funciones
+
+- Agregar, editar, clonar y borrar gastos.
+- Filtrar por texto, categoría, monto máximo y gastos recurrentes.
+- Los gastos quedan guardados en el `localStorage` del navegador. La primera vez se muestran tres de ejemplo.
+
 ## Tecnologías
 
 - HTML5

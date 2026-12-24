@@ -3,7 +3,19 @@ const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => ctx.querySelectorAll(sel);
 const money = v => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(v);
 
+const STORAGE_KEY = 'gastosMensuales';
 const state = { items: [] };
+
+// los ejemplos solo se cargan la primera vez; después se usa lo guardado
+function load() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) state.items = saved;
+    else seed();
+}
+
+function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+}
 
 function seed() {
     state.items = [
@@ -91,6 +103,7 @@ function saveEdit(tr) {
     it.pay = tr.querySelector('[name="pay"]').value;
     it.amount = Number(tr.querySelector('[name="amount"]').value);
     it.recurring = tr.querySelector('[name="recurring"]').checked;
+    save();
     applyFilters();
 }
 
@@ -104,7 +117,7 @@ function initTheme() {
 }
 
 function init() {
-    seed();
+    load();
     initTheme();
     render(state.items);
 
@@ -129,9 +142,8 @@ function init() {
             Number(fd.get('amount')),
             !!fd.get('recurring')
         );
-        const f = fd.get('file');
-        if (f instanceof File && f.size) item.proof = URL.createObjectURL(f); // opcional
         state.items.unshift(item);
+        save();
         applyFilters();
         e.currentTarget.reset();
     });
@@ -150,6 +162,7 @@ function init() {
 
         if (act === 'del') {
             state.items = state.items.filter(x => x.id !== id);
+            save();
             tr.remove();
         }
 
@@ -157,8 +170,10 @@ function init() {
             const copy = { ...item, id: crypto.randomUUID(), desc: item.desc + ' (copia)' };
             const idx = state.items.findIndex(x => x.id === id);
             state.items.splice(idx + 1, 0, copy);
+            save();
             const cloneNode = tr.cloneNode(true);
             cloneNode.dataset.id = copy.id;
+            cloneNode.querySelector('.c-desc').textContent = copy.desc;
             tr.insertAdjacentElement('afterend', cloneNode);
         }
 
