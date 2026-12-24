@@ -58,7 +58,7 @@ function toEditRow(tr, item) {
     editTr.setAttribute('data-id', item.id);
     editTr.innerHTML = `
     <td><input name="date" type="date" value="${item.date}"></td>
-    <td><input name="desc" type="text" value="${item.desc}"></td>
+    <td><input name="desc" type="text"></td>
     <td>
       <select name="category">
         ${['Alimentación', 'Transporte', 'Servicios', 'Ocio', 'Salud'].map(c =>
@@ -77,6 +77,8 @@ function toEditRow(tr, item) {
       <button data-action="save">Guardar</button>
       <button data-action="cancel">Cancelar</button>
     </td>`;
+    // se asigna aparte para que las comillas no corten el atributo value
+    editTr.querySelector('[name="desc"]').value = item.desc;
     tr.replaceWith(editTr);
 }
 
